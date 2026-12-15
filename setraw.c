@@ -1,15 +1,21 @@
 /*
  *  module  : setraw.c
- *  version : 1.10
- *  date    : 01/14/25
+ *  version : 1.14
+ *  date    : 02/23/26
  */
 #include <stdio.h>
 #include <stdlib.h>
 
-#if defined(_MSC_VER) || defined(__MINGW64_VERSION_MAJOR) || defined(__TINYC__)
+/*
+ * Some compilers compile for the Windows platform.
+ */
+#if defined(_MSC_VER) || defined(__MINGW32__) || defined(__TINYC__)
 #define WINDOWS
 #endif
 
+/*
+ * If nothing was defined, define UNIX.
+ */
 #if !defined(ATARI) && !defined(WINDOWS)
 #define UNIX
 #endif
@@ -110,16 +116,15 @@ static int sizeScreen(int *rows, int *cols)
 /*
  * initScreen - make rows and cols available.
  */
+#ifdef NPROTO
 static void initScreen()
+#else
+static void initScreen(void)
+#endif
 {
-    int rows, cols;
+    int rows = 25, cols = 80;	/* assume reasonable size */
 
     raw_mode = 1;
-
-#ifdef ATARI    
-    rows = 25;
-    cols = 80;
-#endif
 
 #ifdef WINDOWS
     rows = size_y;
@@ -134,6 +139,10 @@ static void initScreen()
     }
 #endif
 
+    if (!rows || !cols) {	/* restore reasonable size */
+	rows = 25;		/* LCOV_EXCL_LINE */
+	cols = 80;		/* LCOV_EXCL_LINE */
+    }
     /*
      * External function that should be present.
      */
@@ -144,7 +153,11 @@ static void initScreen()
 /*
  * Undo the machinations of SetRaw.
  */
+#ifdef NPROTO
 void SetNormal()
+#else
+void SetNormal(void)
+#endif
 {
     if (!raw_mode)
 	return;
@@ -202,7 +215,11 @@ void SetNormal()
 /*
  * SetRaw sets the terminal in raw mode and also calls initScreen.
  */
+#ifdef NPROTO
 void SetRaw()
+#else
+void SetRaw(void)
+#endif
 {
 #ifdef ATARI
     struct sgttyb new_tty;
@@ -234,7 +251,9 @@ void SetRaw()
     hwnd = GetConsoleWindow();
     SetWindowLongA(hwnd, GWL_STYLE,
 		   GetWindowLongA(hwnd, GWL_STYLE) & ~WS_MAXIMIZEBOX);
+#ifndef __MINGW32__
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_UNAWARE);
+#endif
 #endif
     input = GetStdHandle(STD_INPUT_HANDLE);
     GetConsoleMode(input, &input_mode);

@@ -1,7 +1,7 @@
 /*
     module  : globals.h
-    version : 1.59
-    date    : 01/14/25
+    version : 1.60
+    date    : 12/01/26
 */
 #ifndef GLOBALS_H
 #define GLOBALS_H
@@ -37,11 +37,7 @@
 
 #define USE_KHASHL
 
-#ifdef _MSC_VER
-#include "../joy1/gc-8.2.8/include/gc.h"
-#else
-#include <gc.h>			/* system installed BDW */
-#endif
+#include <gc.h>			/* requires -I flag */
 #include "kvec.h"
 #include "khashl.h"
 #ifdef USE_BIGNUM_ARITHMETIC
@@ -147,9 +143,13 @@ typedef struct Env *pEnv;	/* pointer to global variables */
 
 typedef void (*proc_t)(pEnv);	/* procedure */
 
-typedef vector(struct Node) *NodeList;	/* forward */
+typedef struct Node Node;	/* forward */
+
+typedef vector(Node) *NodeList;	/* forward */
 
 typedef unsigned char Operator;	/* opcode / datatype */
+
+typedef char *char_p;		/* pointer to char */
 
 /*
  * Lists are stored in vectors of type Node.
@@ -214,7 +214,7 @@ typedef struct Env {
     char **g_argv;
     char *homedir;		/* HOME or HOMEPATH */
     char *filename;		/* first include file */
-    vector(char *) *pathnames;	/* pathnames to be searched when including */
+    vector(char_p) *pathnames;	/* pathnames to be searched when including */
     int g_argc;
     int token;			/* yylex */
 #ifdef USE_BIGNUM_ARITHMETIC

@@ -1,7 +1,7 @@
 /*
  *  module  : main.c
- *  version : 1.52
- *  date    : 01/14/25
+ *  version : 1.53
+ *  date    : 09/20/26
  */
 #include "globals.h"
 
@@ -351,12 +351,22 @@ static void dump(pEnv env)
 {
     int i;
     Entry ent;
+    char *ptr;
 
     for (i = vec_size(env->symtab) - 1; i >= 0; i--) {
 	ent = vec_at(env->symtab, i);
-	if (!ent.is_user)
-	    printf("(%d) %s\n", i, ent.name);
-	else {
+	if (!ent.is_user) {
+	    ptr = ent.name;
+	    if (*ptr == '#')		/* skip anonymous */
+		continue;
+	    if (isspace((int)*ptr))	/* skip datatypes */
+		break;
+	    if (!isalpha((int)*ptr) && *ptr != '_')
+		while (*ptr++)
+		    ;
+	    printf("\"%s\"\t%s\t%d\t\"%s\"\n", ent.name, ptr, i,
+		   operarity(operindex(env, ent.u.proc)));
+	} else {
 	    printf("(%d) %s == ", i, ent.name);
 	    writeterm(env, ent.u.body, stdout);
 	    putchar('\n');

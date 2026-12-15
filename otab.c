@@ -1,7 +1,7 @@
 /*
     module  : otab.c
-    version : 1.13
-    date    : 10/11/24
+    version : 1.14
+    date    : 09/20/26
 */
 #include "globals.h"
 #include "builtin.h"	/* declarations of functions */
@@ -76,6 +76,15 @@ static struct {
 
 {Q0, OK, " bignum type",	id_,	"A",	"->  F",
 "The type of arbitrary precision floating-point numbers.\nLiterals of this type are written with embedded decimal points (like 1.2)\nand optional exponent specifiers (like 1.5E2)."},
+
+{Q0, OK, " reserved 1",		id_,	"A",	"->",	/* 13 */
+"Reserved for future data types."},
+
+{Q0, OK, " reserved 2",		id_,	"A",	"->",	/* 14 */
+"Reserved for future data types."},
+
+{Q0, OK, " reserved 3",		id_,	"A",	"->",	/* 15 */
+"Reserved for future data types."},
 
 #include "tabl.c"	/* the rest of optable */
 };

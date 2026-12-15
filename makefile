@@ -1,19 +1,21 @@
 #
 #   module  : makefile
-#   version : 1.14
-#   date    : 12/16/24
+#   version : 1.17
+#   date    : 12/12/26
 #
 .POSIX:
 .SUFFIXES:
+.PRECIOUS: pars.c pars.h lexr.c
 
 # Use CC environment variable
-# CC = gcc -pg
-CF = -O3 -Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter
+CC = gcc
+CF = -O3 -Wall -Wextra -pedantic -Werror -Wno-unused-parameter
 LF = -lm -lgc
 CFLAGS = $(CF) -DCOMP="\"$(CF)\"" -DLINK="\"$(LF)\"" -DVERS="\"Release 1.0\""
 HDRS = globals.h
-OBJS = main.o pars.o lexr.o arty.o eval.o exec.o module.o otab.o parm.o prog.o \
-       read.o repl.o save.o scan.o util.o writ.o xerr.o ylex.o print.o
+OBJS = main.o pars.o lexr.o arty.o eval.o exec.o module.o parm.o prog.o \
+       read.o repl.o save.o scan.o util.o writ.o xerr.o ylex.o print.o \
+       setraw.o otab.o
 
 joy:	prep $(OBJS)
 	$(CC) -o$@ $(OBJS) $(LF)
@@ -31,7 +33,7 @@ clean:
 .SUFFIXES: .c .o .y .l
 
 .c.o:
-	$(CC) -o$@ $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $<
 
 .y.c:
 	bison -o$@ $<

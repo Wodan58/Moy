@@ -152,7 +152,6 @@ void opcase_(pEnv env);
 void or_(pEnv env);
 void ord_(pEnv env);
 void over_(pEnv env);
-void pfalse_(pEnv env);
 void pick_(pEnv env);
 void plus_(pEnv env);
 void pop_(pEnv env);

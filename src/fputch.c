@@ -1,13 +1,13 @@
 /*
     module  : fputch.c
-    version : 1.10
-    date    : 09/17/24
+    version : 1.11
+    date    : 09/20/26
 */
 #ifndef FPUTCH_C
 #define FPUTCH_C
 
 /**
-Q0  OK  1950  fputch  :  A  S C  ->  S
+Q0  OK  1950  fputch  :  D  S C  ->  S
 [FOREIGN] The character C is written to the current position of stream S.
 */
 void fputch_(pEnv env)

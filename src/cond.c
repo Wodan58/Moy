@@ -1,7 +1,7 @@
 /*
     module  : cond.c
-    version : 1.9
-    date    : 09/17/24
+    version : 1.10
+    date    : 09/20/26
 */
 #ifndef COND_C
 #define COND_C
@@ -57,7 +57,7 @@ void cond_(pEnv env)
 	/*
 	    jump on false to the next cond line; remove condition code
 	*/
-	code(env, pfalse_);
+	code(env, fjump_);
 	/*
 	    save the stack before the condition and restore it afterwards with
 	    the condition code included.

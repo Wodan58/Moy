@@ -1,13 +1,13 @@
 /*
     module  : cswap.c
-    version : 1.10
-    date    : 09/17/24
+    version : 1.11
+    date    : 09/20/26
 */
 #ifndef CSWAP_C
 #define CSWAP_C
 
 /**
-Q0  OK  3330  #cswap  :  N  ->
+Q0  OK  3330  #cswap  :  DA  ->
 Pop the location of an element from the code stack.
 Swap that element with the top of the data stack.
 */

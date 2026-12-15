@@ -1,1 +1,7 @@
+*.exe
+*.lst
+*.map
+*.o
 *.tar
+build
+files

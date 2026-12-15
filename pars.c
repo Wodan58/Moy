@@ -67,7 +67,7 @@
 
 
 /* First part of user prologue.  */
-#line 1 "/home/rwier/Moy/pars.y"
+#line 1 "pars.y"
 
 /*
     module  : pars.y
@@ -95,7 +95,7 @@ static uint64_t list2set(pEnv env, NodeList list)
     return set;
 }
 
-#line 99 "/home/rwier/Moy/pars.c"
+#line 99 "pars.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -1274,85 +1274,85 @@ yyreduce:
   switch (yyn)
     {
   case 5: /* def_or_term: opt_term  */
-#line 78 "/home/rwier/Moy/pars.y"
+#line 78 "pars.y"
                                       { execute(env, (yyvsp[0].lis)); }
-#line 1280 "/home/rwier/Moy/pars.c"
+#line 1280 "pars.c"
     break;
 
   case 7: /* compound_def: private opt_public  */
-#line 85 "/home/rwier/Moy/pars.y"
+#line 85 "pars.y"
                                   { exitpriv(); }
-#line 1286 "/home/rwier/Moy/pars.c"
+#line 1286 "pars.c"
     break;
 
   case 8: /* compound_def: module opt_private opt_public  */
-#line 86 "/home/rwier/Moy/pars.y"
+#line 86 "pars.y"
                                              { exitmod(); }
-#line 1292 "/home/rwier/Moy/pars.c"
+#line 1292 "pars.c"
     break;
 
   case 9: /* module: MODULE_ USR_  */
-#line 88 "/home/rwier/Moy/pars.y"
+#line 88 "pars.y"
                       { initmod(env, (yyvsp[0].str)); }
-#line 1298 "/home/rwier/Moy/pars.c"
+#line 1298 "pars.c"
     break;
 
   case 12: /* $@1: %empty  */
-#line 92 "/home/rwier/Moy/pars.y"
+#line 92 "pars.y"
                   { initpriv(env); }
-#line 1304 "/home/rwier/Moy/pars.c"
+#line 1304 "pars.c"
     break;
 
   case 13: /* private: PRIVATE $@1 seq_definition  */
-#line 92 "/home/rwier/Moy/pars.y"
+#line 92 "pars.y"
                                                     { stoppriv(); }
-#line 1310 "/home/rwier/Moy/pars.c"
+#line 1310 "pars.c"
     break;
 
   case 17: /* $@2: %empty  */
-#line 96 "/home/rwier/Moy/pars.y"
+#line 96 "pars.y"
                                         { env->inlining = 1; }
-#line 1316 "/home/rwier/Moy/pars.c"
+#line 1316 "pars.c"
     break;
 
   case 18: /* public: CONST_ $@2 seq_definition  */
-#line 97 "/home/rwier/Moy/pars.y"
+#line 97 "pars.y"
                         { env->inlining = 0; }
-#line 1322 "/home/rwier/Moy/pars.c"
+#line 1322 "pars.c"
     break;
 
   case 23: /* definition: USR_ EQDEF opt_term  */
-#line 112 "/home/rwier/Moy/pars.y"
+#line 112 "pars.y"
                                  { enteratom(env, (yyvsp[-2].str), (yyvsp[0].lis)); }
-#line 1328 "/home/rwier/Moy/pars.c"
+#line 1328 "pars.c"
     break;
 
   case 24: /* definition: private opt_public END  */
-#line 113 "/home/rwier/Moy/pars.y"
+#line 113 "pars.y"
                                     { exitpriv(); }
-#line 1334 "/home/rwier/Moy/pars.c"
+#line 1334 "pars.c"
     break;
 
   case 25: /* definition: module opt_private opt_public END  */
-#line 114 "/home/rwier/Moy/pars.y"
+#line 114 "pars.y"
                                                { exitmod(); }
-#line 1340 "/home/rwier/Moy/pars.c"
+#line 1340 "pars.c"
     break;
 
   case 27: /* opt_term: %empty  */
-#line 116 "/home/rwier/Moy/pars.y"
+#line 116 "pars.y"
                               { vec_init((yyval.lis)); }
-#line 1346 "/home/rwier/Moy/pars.c"
+#line 1346 "pars.c"
     break;
 
   case 28: /* term: term factor  */
-#line 121 "/home/rwier/Moy/pars.y"
+#line 121 "pars.y"
                    { vec_concat((yyval.lis), (yyvsp[0].lis), (yyvsp[-1].lis)); }
-#line 1352 "/home/rwier/Moy/pars.c"
+#line 1352 "pars.c"
     break;
 
   case 30: /* factor: USR_  */
-#line 127 "/home/rwier/Moy/pars.y"
+#line 127 "pars.y"
                     {   int index; Entry ent; Node node;
 			index = lookup(env, (yyvsp[0].str));
 			if (!index && strchr((yyvsp[0].str), '.'))
@@ -1375,69 +1375,69 @@ yyreduce:
 			 vec_init((yyval.lis));
 			 vec_push((yyval.lis), node);
 		    }
-#line 1379 "/home/rwier/Moy/pars.c"
+#line 1379 "pars.c"
     break;
 
   case 31: /* factor: CHAR_  */
-#line 149 "/home/rwier/Moy/pars.y"
+#line 149 "pars.y"
                     { YYSTYPE u; u.num = (yyvsp[0].num); (yyval.lis) = newnode(CHAR_, u); }
-#line 1385 "/home/rwier/Moy/pars.c"
+#line 1385 "pars.c"
     break;
 
   case 32: /* factor: INTEGER_  */
-#line 150 "/home/rwier/Moy/pars.y"
+#line 150 "pars.y"
                     { YYSTYPE u; u.num = (yyvsp[0].num); (yyval.lis) = newnode(INTEGER_, u); }
-#line 1391 "/home/rwier/Moy/pars.c"
+#line 1391 "pars.c"
     break;
 
   case 33: /* factor: STRING_  */
-#line 151 "/home/rwier/Moy/pars.y"
+#line 151 "pars.y"
                     { YYSTYPE u; u.str = (yyvsp[0].str); (yyval.lis) = newnode(STRING_, u); }
-#line 1397 "/home/rwier/Moy/pars.c"
+#line 1397 "pars.c"
     break;
 
   case 34: /* factor: BIGNUM_  */
-#line 152 "/home/rwier/Moy/pars.y"
+#line 152 "pars.y"
                     {
 		      #ifdef USE_BIGNUM_ARITHMETIC
 		      YYSTYPE u; u.str = (yyvsp[0].str); (yyval.lis) = newnode(BIGNUM_, u);
 		      #endif
 		    }
-#line 1407 "/home/rwier/Moy/pars.c"
+#line 1407 "pars.c"
     break;
 
   case 35: /* factor: FLOAT_  */
-#line 157 "/home/rwier/Moy/pars.y"
+#line 157 "pars.y"
                     { YYSTYPE u; u.dbl = (yyvsp[0].dbl); (yyval.lis) = newnode(FLOAT_, u); }
-#line 1413 "/home/rwier/Moy/pars.c"
+#line 1413 "pars.c"
     break;
 
   case 36: /* factor: list  */
-#line 158 "/home/rwier/Moy/pars.y"
+#line 158 "pars.y"
                     { YYSTYPE u; u.lis = (yyvsp[0].lis); (yyval.lis) = newnode(LIST_, u); }
-#line 1419 "/home/rwier/Moy/pars.c"
+#line 1419 "pars.c"
     break;
 
   case 37: /* factor: set  */
-#line 159 "/home/rwier/Moy/pars.y"
+#line 159 "pars.y"
                     { YYSTYPE u; u.set = (yyvsp[0].set); (yyval.lis) = newnode(SET_, u); }
-#line 1425 "/home/rwier/Moy/pars.c"
+#line 1425 "pars.c"
     break;
 
   case 38: /* list: '[' opt_term ']'  */
-#line 161 "/home/rwier/Moy/pars.y"
+#line 161 "pars.y"
                         { (yyval.lis) = (yyvsp[-1].lis); }
-#line 1431 "/home/rwier/Moy/pars.c"
+#line 1431 "pars.c"
     break;
 
   case 39: /* set: '{' opt_term '}'  */
-#line 163 "/home/rwier/Moy/pars.y"
+#line 163 "pars.y"
                        { (yyval.set) = list2set(env, (yyvsp[-1].lis)); }
-#line 1437 "/home/rwier/Moy/pars.c"
+#line 1437 "pars.c"
     break;
 
 
-#line 1441 "/home/rwier/Moy/pars.c"
+#line 1441 "pars.c"
 
       default: break;
     }

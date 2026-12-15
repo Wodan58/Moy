@@ -1,6 +1,6 @@
-#line 1 "/home/rwier/Moy/lexr.c"
+#line 1 "lexr.c"
 
-#line 3 "/home/rwier/Moy/lexr.c"
+#line 3 "lexr.c"
 
 #define  YY_INT_ALIGNED short int
 
@@ -680,12 +680,12 @@ int yy_flex_debug = 0;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "/home/rwier/Moy/lexr.l"
-#line 2 "/home/rwier/Moy/lexr.l"
+#line 1 "lexr.l"
+#line 2 "lexr.l"
 /*
     module  : lexr.l
-    version : 1.36
-    date    : 09/23/24
+    version : 1.37
+    date    : 11/20/24
 */
 #include "globals.h"
 
@@ -770,9 +770,9 @@ void old_buffer(int num)
 /* Update the column positions, each time some text is matched. */
 #define YY_USER_ACTION	do { yylloc.first_column = yylloc.last_column; \
 			     yylloc.last_column += yyleng; } while (0);
-#line 773 "/home/rwier/Moy/lexr.c"
+#line 773 "lexr.c"
 
-#line 775 "/home/rwier/Moy/lexr.c"
+#line 775 "lexr.c"
 
 #define INITIAL 0
 #define COMMENT 1
@@ -993,10 +993,10 @@ YY_DECL
 		}
 
 	{
-#line 109 "/home/rwier/Moy/lexr.l"
+#line 109 "lexr.l"
 
 
-#line 999 "/home/rwier/Moy/lexr.c"
+#line 999 "lexr.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -1066,91 +1066,91 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case YY_STATE_EOF(INITIAL):
 case YY_STATE_EOF(COMMENT):
-#line 111 "/home/rwier/Moy/lexr.l"
+#line 111 "lexr.l"
 { abortexecution_(ABORT_QUIT); }
 	YY_BREAK
 case 1:
 YY_RULE_SETUP
-#line 112 "/home/rwier/Moy/lexr.l"
-{ putline(env, "*)", 2, LEAVE_COMM); BEGIN INITIAL; }
+#line 112 "lexr.l"
+{ putline(env, "*)", 2, LEAVE_COMM); BEGIN INITIAL; }	/* LCOV_EXCL_LINE */
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 113 "/home/rwier/Moy/lexr.l"
+#line 113 "lexr.l"
 { addline(yytext[0]); }
 	YY_BREAK
 case 3:
 /* rule 3 can match eol */
 YY_RULE_SETUP
-#line 114 "/home/rwier/Moy/lexr.l"
+#line 114 "lexr.l"
 { putline(env, "\n", 1, WITHIN_COM); }
 	YY_BREAK
 case 4:
 /* rule 4 can match eol */
 YY_RULE_SETUP
-#line 116 "/home/rwier/Moy/lexr.l"
+#line 116 "lexr.l"
 { int i = 0; putline(env, yytext, yyleng, OUT_OF_COM);
 		  while (yytext[i] == '\n') i++; yyless(i); /* reset columns */
 		  yylloc.first_column = yylloc.last_column = 0; }
 	YY_BREAK
 case 5:
-#line 120 "/home/rwier/Moy/lexr.l"
+#line 120 "lexr.l"
 case 6:
-#line 121 "/home/rwier/Moy/lexr.l"
+#line 121 "lexr.l"
 case 7:
-#line 122 "/home/rwier/Moy/lexr.l"
+#line 122 "lexr.l"
 case 8:
 YY_RULE_SETUP
-#line 122 "/home/rwier/Moy/lexr.l"
+#line 122 "lexr.l"
 return PUBLIC;
 	YY_BREAK
 case 9:
-#line 124 "/home/rwier/Moy/lexr.l"
+#line 124 "lexr.l"
 case 10:
 YY_RULE_SETUP
-#line 124 "/home/rwier/Moy/lexr.l"
+#line 124 "lexr.l"
 return PRIVATE;
 	YY_BREAK
 case 11:
-#line 126 "/home/rwier/Moy/lexr.l"
+#line 126 "lexr.l"
 case 12:
 YY_RULE_SETUP
-#line 126 "/home/rwier/Moy/lexr.l"
+#line 126 "lexr.l"
 return END;
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 127 "/home/rwier/Moy/lexr.l"
+#line 127 "lexr.l"
 return MODULE_;
 	YY_BREAK
 case 14:
-#line 129 "/home/rwier/Moy/lexr.l"
+#line 129 "lexr.l"
 case 15:
 YY_RULE_SETUP
-#line 129 "/home/rwier/Moy/lexr.l"
+#line 129 "lexr.l"
 return CONST_;
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 130 "/home/rwier/Moy/lexr.l"
+#line 130 "lexr.l"
 return EQDEF;
 	YY_BREAK
 case 17:
 /* rule 17 can match eol */
 YY_RULE_SETUP
-#line 132 "/home/rwier/Moy/lexr.l"
+#line 132 "lexr.l"
 { yylval.num = ChrVal(env, yytext + 1); return CHAR_; }
 	YY_BREAK
 case 18:
-#line 134 "/home/rwier/Moy/lexr.l"
+#line 134 "lexr.l"
 case 19:
 YY_RULE_SETUP
-#line 134 "/home/rwier/Moy/lexr.l"
+#line 134 "lexr.l"
 { yylval.num = strtoll(yytext, 0, 0); return INTEGER_; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 135 "/home/rwier/Moy/lexr.l"
+#line 135 "lexr.l"
 { yylval.num = strtoll(yytext + (yytext[0] == '-'), 0, 0);
 		  if (yylval.num == MAXINT_) {
 #ifdef USE_BIGNUM_ARITHMETIC
@@ -1167,53 +1167,53 @@ YY_RULE_SETUP
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 148 "/home/rwier/Moy/lexr.l"
+#line 148 "lexr.l"
 { yylval.dbl = strtod(yytext, 0); return FLOAT_; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 149 "/home/rwier/Moy/lexr.l"
+#line 149 "lexr.l"
 { yylval.str = StrVal(env, yytext + 1); return STRING_; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 150 "/home/rwier/Moy/lexr.l"
+#line 150 "lexr.l"
 { yylval.str = GC_strdup(yytext); return USR_; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 151 "/home/rwier/Moy/lexr.l"
+#line 151 "lexr.l"
 { addline('('); addline('*'); BEGIN COMMENT; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 152 "/home/rwier/Moy/lexr.l"
+#line 152 "lexr.l"
 { /* default to ECHO */ }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 153 "/home/rwier/Moy/lexr.l"
+#line 153 "lexr.l"
 { if (!env->ignore) (void)system(yytext + 1); }
 	YY_BREAK
 case 27:
 /* rule 27 can match eol */
 YY_RULE_SETUP
-#line 154 "/home/rwier/Moy/lexr.l"
+#line 154 "lexr.l"
 ;
 	YY_BREAK
 case 28:
-#line 156 "/home/rwier/Moy/lexr.l"
+#line 156 "lexr.l"
 case 29:
 YY_RULE_SETUP
-#line 156 "/home/rwier/Moy/lexr.l"
+#line 156 "lexr.l"
 return yytext[0];
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 158 "/home/rwier/Moy/lexr.l"
+#line 158 "lexr.l"
 ECHO;
 	YY_BREAK
-#line 1216 "/home/rwier/Moy/lexr.c"
+#line 1216 "lexr.c"
 
 	case YY_END_OF_BUFFER:
 		{
@@ -2230,7 +2230,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 158 "/home/rwier/Moy/lexr.l"
+#line 158 "lexr.l"
 
 		/* LCOV_EXCL_LINE */
 
